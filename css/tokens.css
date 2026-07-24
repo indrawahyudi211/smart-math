@@ -1,0 +1,45 @@
+/* =========================================================
+   TOKENS.CSS
+   Sumber tunggal untuk warna, tipografi, radius, shadow.
+   Semua file CSS lain HARUS memakai variabel ini, bukan hex langsung,
+   supaya Dark Mode dan perubahan tema cukup diedit di satu tempat.
+   ========================================================= */
+:root{
+  /* Warna utama (brief: biru, putih, abu muda, oranye aksen) */
+  --blue-deep:#1B3B8C;      /* header/sidebar */
+  --blue-bright:#3E7BFA;    /* aksi utama, link */
+  --blue-soft:#EAF0FF;      /* latar tag/kartu konsep */
+  --gray-mist:#F4F6FA;      /* latar halaman */
+  --white:#FFFFFF;          /* permukaan kartu */
+  --orange-signal:#FF7A29;  /* aksen: HOTS, XP, notifikasi */
+  --orange-soft:#FFE9DA;
+
+  --ink:#1A2333;
+  --ink-soft:#5B6478;
+  --border:#E3E7F0;
+  --green-ok:#1E9E6B;
+  --red-bad:#E0473B;
+
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 4px 16px rgba(27,59,140,0.08);
+
+  --font-display:'Sora', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+
+  --transition-fast:150ms ease;
+  --transition-page:300ms ease;
+}
+
+/* Dark mode: aktif lewat class "dark" pada <body>, diatur di Pengaturan
+   dan disimpan lewat store.js supaya persist antar sesi. */
+body.dark{
+  --gray-mist:#0E1730;
+  --white:#16213F;
+  --ink:#EAF0FF;
+  --ink-soft:#9AA6C4;
+  --border:#26335A;
+  --blue-soft:#1C2A55;
+  --orange-soft:#3A2A1E;
+}

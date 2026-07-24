@@ -1,0 +1,41 @@
+/* =========================================================
+   COMPONENTS.CSS — komponen yang dipakai berulang lintas halaman
+   Dipasangkan dengan helper JS di js/components/ui.js supaya
+   markup-nya tidak ditulis ulang di setiap modul.
+   ========================================================= */
+.card{
+  background:var(--white); border:1px solid var(--border);
+  border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+}
+
+.btn{
+  display:inline-block; padding:10px 20px; border-radius:var(--radius-sm);
+  border:none; cursor:pointer; font-family:var(--font-body); font-weight:600;
+  font-size:14px; transition:filter var(--transition-fast), transform var(--transition-fast);
+}
+.btn:hover{ filter:brightness(1.05); }
+.btn:active{ transform:scale(0.98); }
+.btn-primary{ background:var(--blue-bright); color:#fff; }
+.btn-orange{ background:var(--orange-signal); color:#fff; }
+.btn-ghost{ background:transparent; border:1px solid var(--border); color:var(--ink); }
+.btn[disabled]{ opacity:0.45; cursor:not-allowed; }
+
+/* Tag jenis soal: konsisten dipakai di Materi, Contoh Soal, Latihan, Pembahasan */
+.tag{ display:inline-block; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:600; }
+.tag-konsep{ background:var(--blue-soft); color:var(--blue-deep); }
+.tag-cerita{ background:var(--orange-soft); color:var(--orange-signal); }
+.tag-hots{ background:#FFE0E0; color:var(--red-bad); }
+body.dark .tag-hots{ background:#4A1F1F; }
+
+.progress-bar{ height:8px; background:var(--border); border-radius:4px; overflow:hidden; }
+.progress-fill{
+  height:100%; background:var(--blue-bright);
+  transition:width 400ms ease;
+}
+
+/* Signature element — "Barisan Trail": titik membesar mengikuti pola
+   aritmetika/geometri. Dipakai di Beranda, Eksplorasi, Achievement
+   sebagai representasi visual langsung dari materi (bukan dekorasi). */
+.barisan-trail{ display:flex; align-items:flex-end; gap:6px; margin:16px 0; }
+.barisan-trail .dot{ border-radius:50%; background:var(--orange-signal); transition:all var(--transition-fast); }
+.barisan-trail .dot.inactive{ background:var(--border); }
