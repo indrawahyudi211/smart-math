@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART MATH — Barisan &amp; Deret</title>
+
+<!-- Font: Sora (judul), Inter (teks), IBM Plex Mono (angka/rumus) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">SMART<span>MATH</span></div>
+    <div id="sidebar-nav"></div>
+  </nav>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="page-title" style="font-size:24px; margin:0;">Beranda</h1>
+      <button class="toggle-dark" id="btn-dark-global">🌙 / ☀️ Dark Mode</button>
+    </div>
+    <div id="page-container"></div>
+  </main>
+</div>
+
+<script type="module" src="js/app.js"></script>
+<script>
+  // Tombol dark-mode di topbar didengarkan terpisah dari yang ada di
+  // halaman Pengaturan — keduanya menulis ke localStorage lewat store.js
+  // secara tidak langsung (event ini cukup toggle class saja; nilai
+  // resminya tetap disimpan oleh modul Pengaturan saat dibuka).
+  document.getElementById('btn-dark-global').addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    try{
+      localStorage.setItem('smartmath_darkMode', JSON.stringify(document.body.classList.contains('dark')));
+    }catch(e){ /* localStorage tidak tersedia — abaikan, tidak fatal */ }
+  });
+</script>
+</body>
+</html>

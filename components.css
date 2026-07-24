@@ -1,0 +1,52 @@
+/* =========================================================
+   BASE.CSS — reset & tipografi dasar
+   ========================================================= */
+*, *::before, *::after{ box-sizing:border-box; }
+
+html, body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--gray-mist);
+  color:var(--ink);
+  transition:background var(--transition-fast), color var(--transition-fast);
+  -webkit-font-smoothing:antialiased;
+}
+
+h1, h2, h3, .display{
+  font-family:var(--font-display);
+  font-weight:700;
+  margin:0 0 8px;
+  line-height:1.25;
+}
+
+.mono{ font-family:var(--font-mono); }
+
+p{ margin:0 0 8px; line-height:1.6; }
+p.muted{ color:var(--ink-soft); font-size:14px; }
+
+a{ color:var(--blue-bright); }
+
+input[type="range"]{ width:100%; accent-color:var(--blue-bright); }
+input[type="text"], input[type="search"]{
+  width:100%; padding:10px 12px; border-radius:var(--radius-sm);
+  border:1px solid var(--border); background:var(--white); color:var(--ink);
+  font-family:var(--font-body);
+}
+
+/* Aksesibilitas: fokus keyboard harus selalu terlihat */
+:focus-visible{
+  outline:2px solid var(--blue-bright);
+  outline-offset:2px;
+}
+
+/* Hormati preferensi pengguna yang mengurangi animasi */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+}
+
+.section-label{
+  font-size:12px; text-transform:uppercase; letter-spacing:1px;
+  color:var(--ink-soft); font-weight:700; margin-bottom:6px;
+}
